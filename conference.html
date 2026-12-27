@@ -1,0 +1,82 @@
+---
+layout: default
+title: Three days as a conference angel
+description: What I saw behind the scenes of CFE-CMStatistics 2026 at HTW Berlin.
+permalink: /conference/
+
+# The big video. Write one of these after the colon:
+#   soon                       shows the picture with "The vlog is on its way"
+#   vlog.mp4                   plays that file from assets/conference
+#   https://youtu.be/...       opens it on YouTube
+# Leave it empty to hide the whole part.
+video: soon
+video_title: My three days as a conference angel
+
+# Put your pictures in assets/conference, then list them here without the # signs.
+photos:
+#  - file: team.jpg
+#    text: The angel team before the doors opened
+
+# More vlogs, below the photos: a YouTube link, or a short video file in assets/conference.
+videos:
+#  - link: https://youtu.be/...
+#    text: Day one, setting up
+#  - file: uno.mp4
+#    text: Uno during the conference
+---
+<article>
+  <header class="lead">
+    {% include picture.html name="hall" first=true %}
+    <div class="wrap words">
+      <p class="tag">Conference</p>
+      <h1>{{ page.title }}</h1>
+      <div class="aside">
+        <p>What I saw behind the scenes of CFE-CMStatistics 2026.</p>
+        {% if page.video and page.video != "soon" %}<a class="button" href="#vlog">Watch the vlog {% include icons/play.svg %}</a>{% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="wrap reading">
+    <dl class="facts">
+      <div><dt>Conference</dt><dd>CFE-CMStatistics 2026, the 20th edition</dd></div>
+      <div><dt>Where</dt><dd>HTW Berlin, Wilhelminenhof campus</dd></div>
+      <div><dt>When</dt><dd>Saturday 12 to Monday 14 December 2026</dd></div>
+    </dl>
+    <div class="text">
+      <p>I was one of the conference angels, the people who help keep things running behind the scenes.</p>
+      <h2>What attendees usually don’t see</h2>
+      <p>Technology fails at the wrong moment. Plans change. Small gaps in coordination get big quickly. I learned how much good planning matters, and that when something still goes wrong, a supportive team is what fixes it.</p>
+      <h2>The people</h2>
+      <p>I got to talk with statistics professors from around the world, and their passion for their field was contagious. There was also time for Uno.</p>
+      <h2>One more evening</h2>
+      <p>The conference ended on Monday, and that Friday we got together again to celebrate with pizza. Still a bit tired, very happy.</p>
+      <p>Thank you to everyone who organised, helped and patiently answered my questions. I’d do it again.</p>
+    </div>
+  </div>
+  {% if page.video %}
+  <section class="wrap cinema" id="vlog">
+    <h2 class="label">The vlog</h2>
+    <div class="film">
+      {% if page.video != "soon" %}{% unless page.video contains "://" %}<video src="{{ '/assets/conference/' | append: page.video | relative_url }}" controls preload="metadata" playsinline></video>{% endunless %}{% endif %}
+      <div class="cover">
+        {% include picture.html name="vlog" %}
+        <div class="words">
+          <h3>{% if page.video == "soon" %}The vlog is on its way{% else %}{{ page.video_title | escape }}{% endif %}</h3>
+          {% if page.video contains "://" %}<a class="button" href="{{ page.video | escape }}">Watch on YouTube {% include icons/play.svg %}</a>
+          {% elsif page.video != "soon" %}<button class="button" type="button">Play the vlog {% include icons/play.svg %}</button>{% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  {% if page.photos %}
+  <section class="wrap gallery" aria-label="Photos">
+    {% for photo in page.photos %}<figure><img src="{{ '/assets/conference/' | append: photo.file | relative_url }}" alt="{{ photo.text | escape }}" loading="lazy"><figcaption>{{ photo.text | escape }}</figcaption></figure>{% endfor %}
+  </section>
+  {% endif %}
+  {% if page.videos %}
+  <section class="wrap gallery" aria-label="Vlogs">
+    {% for video in page.videos %}{% if video.file %}<figure><video src="{{ '/assets/conference/' | append: video.file | relative_url }}" controls preload="metadata" playsinline></video><figcaption>{{ video.text | escape }}</figcaption></figure>{% else %}<p class="vlog"><a class="button" href="{{ video.link | escape }}">Watch on YouTube</a> {{ video.text | escape }}</p>{% endif %}{% endfor %}
+  </section>
+  {% endif %}
+</article>

@@ -1,0 +1,3 @@
+@font-face { font-family: A; font-weight: 450 700; src: url(data:font/woff2;base64,{% include banner-font.txt %}) }
+text { font-family: A, "Segoe UI", sans-serif; font-weight: 450; fill: #fff }
+.title { font-size: 48px; font-weight: 700; letter-spacing: -.3px } .tag { font-size: 22px; filter: url(#box) } .press { font-size: 22px; font-weight: 600; fill: #16213c } .count { font-size: 23px }

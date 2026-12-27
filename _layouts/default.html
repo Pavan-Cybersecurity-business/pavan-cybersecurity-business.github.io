@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/anek-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script>try { const look = localStorage.look; if (look) document.documentElement.dataset.theme = look; } catch {}</script>
+</head>
+<body{% if page.dark_top != false %} class="dark-top"{% endif %}>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="{{ '/' | relative_url }}">{% include icons/mark.svg %}<span>Pavan A. Krishnaveni</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="{{ '/writeups/' | relative_url }}"{% if page.url contains '/writeups/' %} aria-current="page"{% endif %}>Write-ups</a>
+      <a href="{{ '/#projects' | relative_url }}">Projects</a>
+      <a href="{{ '/conference/' | relative_url }}"{% if page.url == '/conference/' %} aria-current="page"{% endif %}>Conference</a>
+      <a href="{{ '/#about' | relative_url }}">About me</a>
+      <a href="#contact">Contact</a>
+      <span class="side">
+        <a href="https://github.com/{{ site.github_name }}">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin }}/">LinkedIn</a>
+        <button class="look" type="button" aria-label="Switch between light and dark">{% include icons/sun.svg %}</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <div class="columns">
+      <div>
+        <h2>Write-ups</h2>
+        {% for p in site.posts limit: 4 %}<a href="{{ p.url | relative_url }}">{% include title.html text=p.title %}</a>
+        {% endfor %}<a href="{{ '/writeups/' | relative_url }}">All write-ups</a>
+      </div>
+      <div>
+        <h2>Projects</h2>
+        {% for p in site.data.projects %}<a href="{{ p.page | default: '/#projects' | relative_url }}">{{ p.name | escape }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h2>About</h2>
+        <a href="{{ '/#about' | relative_url }}">Who I am</a>
+        <a href="{{ '/#timeline' | relative_url }}">My timeline</a>
+        <a href="{{ '/#skills' | relative_url }}">Skills and certificates</a>
+        <a href="{{ '/conference/' | relative_url }}">Conference 2026</a>
+      </div>
+      <div class="hello">
+        <h2>Say hello</h2>
+        <p>I’m looking for a working student role in IT security, in Berlin or remote. If you spot a mistake in a write-up, please tell me.</p>
+        <p class="buttons">
+          <a class="button" href="https://www.linkedin.com/in/{{ site.linkedin }}/">Message me on LinkedIn</a>
+          {% if site.email != "" %}<a class="button plain" href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+          <a class="button plain" href="https://github.com/{{ site.github_name }}">See my GitHub</a>
+        </p>
+      </div>
+    </div>
+    <p class="last">
+      <span>No cookies, no tracking.</span>
+      {% assign legal = site.pages | where: "name", "legal.md" | first %}{% if legal %}<a href="{{ legal.url | relative_url }}">Legal notice and privacy</a>{% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+    </p>
+  </div>
+</footer>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

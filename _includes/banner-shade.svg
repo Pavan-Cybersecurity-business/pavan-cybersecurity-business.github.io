@@ -1,0 +1,4 @@
+<filter id="box" x="0" y="-.08" width="1" height="1.16" color-interpolation-filters="sRGB"><feFlood flood-color="#17304f"/><feComposite in="SourceGraphic"/></filter>
+<linearGradient id="shade"><stop offset=".1" stop-color="#080c18" stop-opacity=".8"/><stop offset=".55" stop-color="#080c18" stop-opacity=".36"/><stop offset=".85" stop-color="#080c18" stop-opacity=".04"/></linearGradient>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" opacity=".4"/></pattern>
+<clipPath id="frame"><path d="M0 0h1000v448H0z"/></clipPath>

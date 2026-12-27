@@ -1,0 +1,191 @@
+---
+layout: default
+---
+<!-- the revolving stories -->
+<section class="hero deck" id="stories" data-name="Stories" aria-roledescription="carousel" aria-label="About me and my latest write-ups">
+  <ul class="track" tabindex="0" aria-label="Stories, use the arrow keys to move">
+    <li class="slide is-now">
+      {% include picture.html name="cards" first=true %}
+      <div class="wrap words">
+        <p class="tag">Cybersecurity &amp; Business, HTW Berlin</p>
+        <h1>Pavan Ashokkumar Krishnaveni</h1>
+        <div class="aside">
+          <p>{{ site.motto }}</p>
+          <a class="button" href="#about">About me {% include icons/arrow.svg %}</a>
+        </div>
+      </div>
+    </li>
+    {% for p in site.posts limit: 4 %}
+    <li class="slide">
+      {% include picture.html name=p.picture %}
+      <div class="wrap words">
+        <p class="tag">{{ p.technique | escape }}</p>
+        <h2>{% include title.html text=p.title %}</h2>
+        <div class="aside">
+          <p>{{ p.summary | replace: "'", "’" | escape }}</p>
+          <a class="button" href="{{ p.url | relative_url }}">Read the write-up {% include icons/arrow.svg %}</a>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="wrap controls" hidden>
+    <ol class="tabs">
+      <li><button type="button" aria-label="Pavan Ashokkumar Krishnaveni"><span class="fill-bar"></span></button></li>
+      {% for p in site.posts limit: 4 %}<li><button type="button" aria-label="{{ p.title | escape }}"><span class="fill-bar"></span></button></li>{% endfor %}
+    </ol>
+    <button class="play" type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M6 3v14M14 3v14"/><path class="i-play" d="M5 2.500 17 10 5 17.500z"/></svg></button>
+    <p class="count"><b>1</b> / <span></span></p>
+  </div>
+  <a class="down" href="#about" aria-label="Go to the next part"><svg viewBox="0 0 30 58" aria-hidden="true"><path d="m3 3 12 12L27 3"/><path d="m3 21 12 12 12-12"/><path d="m3 39 12 12 12-12"/></svg></a>
+</section>
+
+<!-- tiles: who I am -->
+<section class="block wrap" id="about" data-name="About me">
+  <h2 class="label">About me</h2>
+  <div class="tiles">
+    <a class="tile wide pair" href="#timeline">
+      <span class="half">{% include picture.html name="keyboard" %}</span>
+      <span class="body">
+        <span class="kind">Hello</span>
+        <strong>I’m Pavan, a cybersecurity student who likes to know why things break</strong>
+        <span class="note">I study Cybersecurity &amp; Business at HTW Berlin, guide visitors through its computer museum and tutor maths.</span>
+        {% include icons/arrow.svg %}
+      </span>
+    </a>
+    <a class="tile blue" href="https://www.linkedin.com/in/{{ site.linkedin }}/">
+      <span class="kind">Looking for</span>
+      <strong>A working student role in IT security</strong>
+      <span class="note">In Berlin or remote. LinkedIn is the quickest way to reach me.</span>
+      {% include icons/out.svg %}
+    </a>
+    {% assign taught = site.posts | where_exp: "p", "p.lesson" %}
+    {% if taught.size > 0 %}
+    <div class="tile navy lessons">
+      <span class="kind">What I learned</span>
+      {% for p in taught %}<div class="lesson"{% unless forloop.first %} hidden{% endunless %}>
+        <strong>{{ p.lesson | replace: "'", "’" | escape }}</strong>
+        <span class="note">From <a href="{{ p.url | relative_url }}">{% include title.html text=p.title %}</a></span>
+      </div>{% endfor %}
+      <button class="again" type="button" aria-label="Show another lesson" hidden>{% include icons/again.svg %}</button>
+    </div>
+    {% endif %}
+    {% assign story = site.pages | where: "url", "/conference/" | first %}
+    <a class="tile wide fade{% if taught.size == 0 %} full{% endif %}" href="{{ '/conference/' | relative_url }}">
+      {% if story.photos %}<img class="fill" src="{{ '/assets/conference/' | append: story.photos[0].file | relative_url }}" alt="" loading="lazy">{% else %}{% include picture.html name="hall" %}{% endif %}
+      <span class="kind">Conference</span>
+      <strong>Three days as a conference angel</strong>
+      <span class="note">I helped run <span class="nowrap">CFE-CMStatistics</span> 2026 and saw how much planning three days like that take.</span>
+      {% include icons/arrow.svg %}
+    </a>
+  </div>
+</section>
+
+<!-- the passion project: pick a card on the picture, read what it gives away -->
+{% assign tool = site.data.onlinestalker %}
+<section class="block wrap" id="onlinestalker" data-name="Passion project">
+  <h2 class="label">My passion project</h2>
+  <div class="tiles">
+    <div class="tile wide board">
+      <div class="intro">
+        <h3>OnlineStalker</h3>
+        <p class="note">{{ tool.question | escape }}</p>
+      </div>
+      <div class="traces">
+        <img src="{{ '/assets/pictures/traces.jpg' | relative_url }}" width="1520" height="1180" loading="lazy" alt="A small bakery at night. Golden threads lead from it to six cards that hang in the air: an envelope, a certificate, a browser window, an at sign, a screen with a keyhole and a calendar.">
+        <div class="pins" hidden>{% for f in tool.findings %}<button class="pin" type="button" style="left: {{ f.x }}%; top: {{ f.y }}%" aria-label="{{ f.where | escape }}"></button>{% endfor %}</div>
+      </div>
+      <p class="hint">{{ tool.hint | escape }}</p>
+    </div>
+    <div class="tile navy findings" aria-live="polite">
+      {% for f in tool.findings %}<div class="finding">
+        <span class="kind">{{ f.where | escape }}</span>
+        <strong>{{ f.title | escape }}</strong>
+        <span class="note">{{ f.why | escape }}</span>
+        <p><b>What to do</b> {{ f.fix | escape }}</p>
+      </div>{% endfor %}
+      <div class="turn" hidden><span class="count"><b>1</b> / {{ tool.findings.size }}</span><button class="next" type="button" aria-label="Next card">{% include icons/arrow.svg %}</button></div>
+    </div>
+    <div class="tile wide idea">
+      <span class="kind">The idea</span>
+      <strong>See your company the way an attacker does, then fix it</strong>
+      <ol>{% for s in tool.steps %}<li class="note"><b>{{ s.name | escape }}</b>{{ s.text | escape }}</li>{% endfor %}</ol>
+      <p>{{ tool.permission | escape }}</p>
+    </div>
+    <div class="tile blue">
+      <span class="kind">Where it stands</span>
+      <ul class="status">{% for s in tool.status %}<li class="{{ s.is }}"><span class="unseen">{% if s.is == "done" %}Done: {% elsif s.is == "now" %}Working on it: {% else %}Next: {% endif %}</span>{{ s.text | escape }}</li>{% endfor %}</ul>
+      <span class="note">Written in Python. The code isn’t public yet.</span>
+    </div>
+  </div>
+</section>
+
+<!-- timeline as a museum exhibit -->
+<section class="timeline" id="timeline" data-name="Timeline">
+  <div class="words">
+    <h2>My timeline</h2>
+    <p>I guide visitors through the HTW Computer Museum, so here is my own small exhibit.</p>
+  </div>
+  <div class="exhibit" tabindex="0" role="group" aria-label="Timeline, scroll sideways on small screens">
+    <div class="inner">
+      <div class="scene"><img src="{{ '/assets/pictures/museum.jpg' | relative_url }}" width="2400" height="900" loading="lazy" alt="Six museum stands: books with a padlock, an old computer, a laptop showing CampusSwap, a blackboard, a lectern, and the glowing outline of a graduation cap"></div>
+      <ol>
+        {% for step in site.data.timeline %}<li><time>{{ step.when }}</time><h3>{{ step.what | escape }}</h3>{% if step.more %}<p>{{ step.more | escape }}</p>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- projects with a strip of thumbnails -->
+<section class="stage" id="projects" data-name="Projects" aria-label="My projects">
+  {% for p in site.data.projects %}
+  <div class="panel{% if forloop.first %} is-now{% endif %}">
+    {% include picture.html name=p.picture %}
+    <div class="wrap words">
+      <p class="tag">My projects</p>
+      <h2>{{ p.name | escape }}</h2>
+      <div class="aside">
+        <p>{{ p.text | replace: "'", "’" | escape }}</p>
+        <p class="buttons">{% for link in p.links %}<a class="button{% unless forloop.first %} plain{% endunless %}" href="{{ link.to }}">{{ link.name | escape }}{% if forloop.first %} {% include icons/arrow.svg %}{% endif %}</a>{% endfor %}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="strip" hidden>
+    <div class="wrap">
+      {% for p in site.data.projects %}<button type="button">{% include picture.html name=p.picture %}<span>{{ p.name | escape }}</span></button>{% endfor %}
+      <button class="next" type="button" aria-label="Next project">{% include icons/arrow.svg %}</button>
+    </div>
+  </div>
+</section>
+
+<!-- tiles: skills -->
+<section class="block wrap" id="skills" data-name="Skills">
+  <h2 class="label">Skills</h2>
+  <div class="tiles">
+    <div class="tile tall pair">
+      <span class="half"><img class="fill" src="{{ '/assets/pictures/study.jpg' | relative_url }}" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="kind">Learning right now</span>
+        <strong>{{ site.data.skills.learning.title | escape }}</strong>
+        <span class="note">{{ site.data.skills.learning.more | escape }}</span>
+      </span>
+    </div>
+    <div class="tile wide blue side-picture">
+      {% include picture.html name="rack" %}
+      <span class="kind">Used in my projects</span>
+      <ul class="big">{% for s in site.data.skills.used %}<li>{{ s | escape }}</li>{% endfor %}</ul>
+      <span class="note">Studied at HTW: {{ site.data.skills.studied | join: ", " | escape }}</span>
+    </div>
+    <div class="tile number">
+      <span class="kind">Languages</span>
+      <b>{{ site.data.skills.languages.size }}</b>
+      {% for l in site.data.skills.languages %}<span>{{ l | escape }}</span>{% endfor %}
+    </div>
+    <div class="tile navy">
+      <span class="kind">Certificates</span>
+      {% for c in site.data.skills.certificates %}<span class="note"><b>{{ c.name | escape }}</b>{{ c.by | escape }}</span>{% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+{%- comment -%} A picture from assets/pictures, or your own file if the name contains a slash. {%- endcomment -%}
+{%- assign known = site.data.pictures[include.name] -%}
+{%- if include.name contains "/" -%}{%- assign source = include.name -%}{%- assign focus = "50% 50%" -%}
+{%- elsif known -%}{%- capture source -%}/assets/pictures/{{ include.name }}.jpg{%- endcapture -%}{%- assign focus = known.focus -%}
+{%- else -%}{%- assign source = "/assets/pictures/keyboard.jpg" -%}{%- assign focus = "74% 45%" -%}{%- endif -%}
+<img class="fill" src="{{ source | relative_url }}" alt="" style="object-position: {{ focus }}"{% unless include.first %} loading="lazy"{% endunless %} decoding="async">

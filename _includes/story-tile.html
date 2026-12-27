@@ -1,0 +1,10 @@
+{%- assign p = include.post -%}
+<a class="tile pair up" href="{{ p.url | relative_url }}">
+  <span class="half">{% include picture.html name=p.picture %}</span>
+  <span class="body">
+    <span class="kind">{{ p.technique | escape }}</span>
+    <strong>{% include title.html text=p.title %}</strong>
+    <span class="note">{{ p.summary | replace: "'", "’" | escape }}</span>
+    {% include icons/arrow.svg %}
+  </span>
+</a>

@@ -1,0 +1,1 @@
+Conference photos and short videos go in this folder. Then list them at the top of conference.html.

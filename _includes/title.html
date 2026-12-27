@@ -1,0 +1,2 @@
+{%- comment -%} Escapes the text, so a title like "How <script> got in" is shown and never run. The invisible mark after each hyphen keeps "break-in" on one line. {%- endcomment -%}
+{{- include.text | replace: "'", "’" | escape | replace: "-", "-⁠" -}}

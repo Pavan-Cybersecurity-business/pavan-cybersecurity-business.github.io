@@ -1,0 +1,55 @@
+---
+# The rotating banner for the GitHub profile. It always shows the four newest write-ups.
+layout: null
+sitemap: false
+---
+{%- assign cards = site.posts.size -%}{%- if cards > 4 -%}{%- assign cards = 4 -%}{%- endif -%}
+{%- assign total = cards | times: 5 -%}
+{%- assign share = 100.0 | divided_by: cards -%}
+{%- assign move = 70.0 | divided_by: total -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 448" role="img" aria-label="Latest write-ups">
+<style>
+{% include banner-style.css %}
+.full { transform: scaleX(0); transform-origin: 0 0 }
+{% if cards > 1 %}
+.card { animation: turn {{ total }}s infinite }
+.full { animation: fill {{ total }}s linear infinite }
+@keyframes turn {
+  0%, {{ share | minus: move }}% { transform: translateX(0); animation-timing-function: cubic-bezier(.65,0,.2,1) }
+  {{ share }}% { transform: translateX(-1000px); animation-timing-function: step-end }
+  {{ share | plus: 0.01 }}%, {{ 100 | minus: move }}% { transform: translateX(1000px); animation-timing-function: cubic-bezier(.65,0,.2,1) }
+  100% { transform: translateX(0) }
+}
+@keyframes fill { 0% { transform: scaleX(0) } {{ share | minus: 0.5 }}% { transform: scaleX(1) } {{ share }}%, 100% { transform: scaleX(0) } }
+@media (prefers-reduced-motion: reduce) { .card, .full { animation: none } }
+{% endif %}
+</style>
+<defs>{% include banner-shade.svg %}</defs>
+<g clip-path="url(#frame)">
+<path fill="#0c1326" d="M0 0h1000v448H0z"/>
+{% for post in site.posts limit: 4 %}
+{%- assign small = "keyboard" -%}{%- if site.data.pictures[post.picture] -%}{%- assign small = post.picture -%}{%- endif -%}
+{%- comment -%} break the title into lines of at most 26 letters, and split a middling one evenly {%- endcomment -%}
+{%- assign most = 26 -%}{%- if post.title.size > 26 and post.title.size < 46 -%}{%- assign most = post.title.size | divided_by: 2 | plus: 3 -%}{%- endif -%}
+{%- assign words = post.title | replace: "'", "’" | split: " " -%}{%- assign line = "" -%}{%- assign lines = "" -%}
+{%- for word in words -%}
+  {%- assign longer = line | append: " " | append: word | strip -%}
+  {%- if longer.size > most and line != "" -%}{%- assign lines = lines | append: line | append: "|" -%}{%- assign line = word -%}{%- else -%}{%- assign line = longer -%}{%- endif -%}
+{%- endfor -%}
+{%- assign lines = lines | append: line | split: "|" -%}
+{%- assign below = lines.size | times: 52 | plus: 140 -%}
+<g class="card" style="animation-delay:{{ forloop.index0 | times: 5 | minus: total }}s"{% unless forloop.first %} transform="translate(1000 0)"{% endunless %}>
+  <image width="1000" height="448" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{% include small/{{ small }}.txt %}"/>
+  <path fill="url(#shade)" d="M0 0h1000v448H0z"/><path fill="url(#dots)" d="M0 0h1000v448H0z"/>
+  <text class="tag" x="46" y="100">&#160;&#160;{{ post.technique | xml_escape }}&#160;&#160;</text>
+  {% for text in lines %}<text class="title" x="46" y="{{ forloop.index0 | times: 52 | plus: 160 }}">{{ text | xml_escape }}</text>{% endfor %}
+  <path fill="#f0ae2e" d="M46 {{ below | plus: 6 }}h3v56h-3zM70 {{ below | plus: 11 }}h254v46H70z"/><text class="press" x="88" y="{{ below | plus: 41 }}">Read the write-up</text><path fill="none" stroke="#16213c" stroke-width="2.200" stroke-linecap="round" d="M281 {{ below | plus: 34 }}h24m-8-7 8 7-8 7"/>
+  <text class="count" x="{{ cards | times: 124 | plus: 60 }}" y="409">{{ forloop.index }} / {{ cards }}</text>
+</g>
+{% endfor %}
+{% if cards == 0 %}<image width="1000" height="448" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{% include small/keyboard.txt %}"/>
+<path fill="url(#shade)" d="M0 0h1000v448H0z"/><path fill="url(#dots)" d="M0 0h1000v448H0z"/>
+<text class="title" x="46" y="218">The first write-up</text><text class="title" x="46" y="270">is on its way</text>{% endif %}
+{% if cards > 1 %}{% for post in site.posts limit: 4 %}{% assign x = forloop.index0 | times: 124 | plus: 46 %}<path fill="#fff" fill-opacity=".85" d="M{{ x }} 400h110v5H{{ x }}z"/><g transform="translate({{ x }} 400)"><path class="full" fill="#f0ae2e" d="M0 0h110v5H0z" style="animation-delay:{{ forloop.index0 | times: 5 | minus: total }}s"/></g>{% endfor %}{% endif %}
+</g>
+</svg>

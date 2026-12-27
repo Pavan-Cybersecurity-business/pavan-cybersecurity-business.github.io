@@ -1,0 +1,17 @@
+---
+# The passion project banner on the GitHub profile.
+layout: null
+sitemap: false
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 448" role="img" aria-label="OnlineStalker. {{ site.data.onlinestalker.question | xml_escape }}">
+<style>
+{% include banner-style.css %}
+</style>
+<defs>{% include banner-shade.svg %}</defs>
+<image width="1000" height="448" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{% include small/traces.txt %}"/>
+<path fill="url(#shade)" d="M0 0h1000v448H0z"/><path fill="url(#dots)" d="M0 0h1000v448H0z"/>
+<text class="tag" x="46" y="116">&#160;&#160;Work in progress&#160;&#160;</text>
+<text class="title" x="46" y="184" style="font-size:58px">OnlineStalker</text>
+<path fill="#f0ae2e" d="M46 214h3v136h-3zM70 302h238v46H70z"/><text x="70" y="237" style="font-size:22px">What can a stranger find out about</text><text x="70" y="267" style="font-size:22px">a small company without breaking in?</text>
+<text class="press" x="88" y="332">See how it works</text><path fill="none" stroke="#16213c" stroke-width="2.200" stroke-linecap="round" d="M264 325h24m-8-7 8 7-8 7"/>
+</svg>

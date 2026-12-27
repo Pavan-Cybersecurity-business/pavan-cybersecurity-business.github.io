@@ -1,0 +1,28 @@
+# Settings for the whole site.
+
+title: Pavan Ashokkumar Krishnaveni
+description: Cybersecurity & Business student at HTW Berlin. My projects, and write-ups about how attacks work and how to stop them.
+url: "https://pavan-cybersecurity-business.github.io"
+lang: en
+timezone: Europe/Berlin
+
+motto: I build things, find out where they break, and write down how to fix them.
+tagline: Cybersecurity & Business student at HTW Berlin
+
+github_name: Pavan-Cybersecurity-business
+linkedin: a-k-pavan
+email: ""          # write an address between the quotes and an email button appears
+
+author:
+  name: Pavan Ashokkumar Krishnaveni
+
+permalink: /writeups/:title/
+theme: null        # use only the design in this folder
+plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
+exclude: [README.md, assets/conference/put-photos-here.txt, assets/writeups/put-pictures-here.txt]
+
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/share.jpg }
+  - scope: { path: "", type: posts }
+    values: { layout: writeup }

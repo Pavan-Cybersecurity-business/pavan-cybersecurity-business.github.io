@@ -1,0 +1,14 @@
+---
+layout: default
+title: Write-ups
+description: How an attack works, what I did, and how to stop it.
+dark_top: false
+---
+<section class="wrap plain">
+  <h1>Write-ups</h1>
+  <p>How an attack works, what I did, and how to stop it. I only test systems I own or have permission to test.</p>
+  {% if site.posts.size == 0 %}<p class="note">The first write-up is on its way.</p>{% endif %}
+</section>
+{% if site.posts.size > 0 %}<section class="block wrap" aria-label="All write-ups">
+  <div class="tiles">{% for p in site.posts %}{% include story-tile.html post=p %}{% endfor %}</div>
+</section>{% endif %}

@@ -1,0 +1,18 @@
+- name: CampusSwap
+  picture: campusswap
+  text: A second-hand marketplace for students. I built it twice, first entirely in the browser, then as four small Python services on Azure.
+  links:
+    - { name: Open the live demo, to: "https://campusswap-frontend.azurewebsites.net" }
+    - { name: Cloud code, to: "https://github.com/Pavan-Cybersecurity-business/Cloud-IT-final-project" }
+    - { name: Browser code, to: "https://github.com/Pavan-Cybersecurity-business/B10-final-project" }
+- name: OnlineStalker
+  picture: shop
+  text: Shows small companies what a stranger can find out about them from public sources, and explains in plain English how to fix it. I'm still building it, so the code isn't public yet.
+  page: /#onlinestalker
+  links:
+    - { name: See how it works, to: "/#onlinestalker" }
+- name: Task API
+  picture: tasks
+  text: A small to-do service that creates, updates, filters and counts tasks. It was the final project of my first programming module, written with FastAPI.
+  links:
+    - { name: See the code, to: "https://github.com/Pavan-Cybersecurity-business/fastapi-task-api" }

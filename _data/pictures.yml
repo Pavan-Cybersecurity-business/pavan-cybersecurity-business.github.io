@@ -1,0 +1,12 @@
+# Pictures you can use in a write-up. Put the name in the write-up, for example  picture: lock
+# "focus" says which part stays visible on narrow screens (left to right, top to bottom).
+rack:       { focus: 66% 50%, shows: one server cabinet standing open and lit from inside }
+quote:      { focus: 74% 50%, shows: a giant quotation mark breaking through a wall }
+lock:       { focus: 76% 50%, shows: an open padlock on a chain }
+shop:       { focus: 72% 50%, shows: a small shop under a magnifying glass }
+tasks:      { focus: 70% 50%, shows: a checklist with three of four boxes ticked }
+keyboard:   { focus: 74% 45%, shows: a dark keyboard with one yellow key }
+cards:      { focus: 62% 50%, shows: punch cards }
+hall:       { focus: 52% 50%, shows: a lecture hall with a bell curve on the screen }
+vlog:       { focus: 64% 50%, shows: a camera filming a lecture hall }
+campusswap: { focus: 78% 50%, shows: CampusSwap on a laptop }

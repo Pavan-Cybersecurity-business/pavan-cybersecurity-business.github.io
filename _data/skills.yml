@@ -1,0 +1,10 @@
+used: [Python, FastAPI, Flask, SQL, HTML, CSS, JavaScript, Docker, Kubernetes, Azure, Git]
+studied: [IT security, GDPR, DORA, risk management]
+learning:
+  title: Hack The Box, Wireshark and Burp Suite
+  more: I practise on systems that are made for it, and write down what I find. German is on the list too.
+languages: [Tamil (native), English (IELTS 8.0), German (learning)]
+certificates:
+  - { name: Google Cybersecurity Professional, by: Coursera }
+  - { name: Cybersecurity analyst simulation, by: "Tata, on Forage" }
+  - { name: Project on automated data deletion, by: Cambridge International }

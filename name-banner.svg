@@ -1,0 +1,16 @@
+---
+# The name banner at the top of the GitHub profile.
+layout: null
+sitemap: false
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-label="{{ site.title }}. {{ site.tagline | xml_escape }}.">
+<style>
+{% include banner-style.css %}
+</style>
+<defs>{% include banner-shade.svg %}</defs>
+<image width="1000" height="400" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{% include small/cards.txt %}"/>
+<path fill="url(#shade)" d="M0 0h1000v400H0z"/><path fill="url(#dots)" d="M0 0h1000v400H0z"/>
+<text class="tag" x="46" y="92">&#160;&#160;{{ site.tagline | xml_escape }}&#160;&#160;</text>
+{% assign names = site.title | split: " " %}{% for name in names %}<text class="title" x="46" y="{{ forloop.index0 | times: 60 | plus: 160 }}" style="font-size:58px">{{ name }}</text>{% endfor %}
+<path fill="#f0ae2e" d="M46 312h3v54h-3z"/><text x="68" y="333" style="font-size:22px">I build things, find out where they break,</text><text x="68" y="361" style="font-size:22px">and write down how to fix them.</text>
+</svg>

@@ -1,0 +1,56 @@
+# The passion project on the start page.
+
+question: What can a stranger find out about a small company without breaking in?
+hint: Pick a card. The bakery is made up.
+
+# The cards on the picture. x and y say where each card hangs, in percent of the picture.
+findings:
+  - x: 13.5
+    y: 48.4
+    where: Email settings
+    title: Anyone could send emails in the bakery’s name
+    why: The settings that help other mail servers spot a fake are missing. A fake invoice could land in a customer’s inbox.
+    fix: Ask the email provider to switch on SPF, DKIM and DMARC.
+  - x: 54.6
+    y: 23.3
+    where: Public list of certificates
+    title: An old test website is still online
+    why: Almost every website certificate ends up in a public list, so forgotten addresses are easy to find. Old pages often miss updates.
+    fix: Take it down, or look after it like the real one.
+  - x: 73.4
+    y: 25.2
+    where: The website itself
+    title: The website says which software version it runs
+    why: If that version has a known hole, an attacker only has to look it up.
+    fix: Install the updates first, then hide the version number.
+  - x: 87.6
+    y: 44.8
+    where: Search engines
+    title: One email address gives away the rest
+    why: Every address is first name, dot, last name. Once one is public, the others are easy to guess, and so are convincing fake emails.
+    fix: Show a shared address like info@ on the website, and practise spotting fakes.
+  - x: 85.2
+    y: 70.3
+    where: Search engine for devices
+    title: The remote login is open to the whole internet
+    why: Anyone can find it and try passwords all day.
+    fix: Put it behind a VPN, or switch it off.
+  - x: 16.1
+    y: 71.2
+    where: Domain register
+    title: The web address runs out in three weeks
+    why: If nobody renews it, it becomes free again. A stranger could then register it and receive the bakery’s emails.
+    fix: Switch on automatic renewal.
+
+steps:
+  - { name: Look, text: Collect what public sources say about a company. }
+  - { name: Explain, text: Turn every finding into plain English. }
+  - { name: Fix, text: "Say what to do about it, most urgent first." }
+permission: Most checks read public sources, or open the website like any visitor. Anything beyond that, such as looking for open ports, runs only with the company’s permission.
+
+# done, now or next
+status:
+  - { is: done, text: "The core, which runs the checks and collects the results" }
+  - { is: now, text: "The checks themselves, one by one" }
+  - { is: next, text: "The report in plain English" }
+  - { is: next, text: "A simple web page, so nobody needs a terminal" }
